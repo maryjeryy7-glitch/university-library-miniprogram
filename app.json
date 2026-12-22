@@ -1,0 +1,77 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/search/search",
+    "pages/borrows/borrows",
+    "pages/profile/profile",
+    "pages/detail/detail",
+    "pages/borrow/borrow",
+    "pages/login/login",
+    "pages/history/history",
+    "pages/seat/seat",
+    "pages/seat-book/seat-book",
+    "pages/seat-mine/seat-mine",
+    "pages/seat-record/seat-record",
+    "pages/admin/admin",
+    "pages/admin-borrow/admin-borrow",
+    "pages/admin-fine/admin-fine",
+    "pages/admin-catalog/admin-catalog",
+    "pages/admin-acquisition/admin-acquisition",
+    "pages/admin-seat/admin-seat",
+    "pages/admin-config/admin-config",
+    "pages/admin-stats/admin-stats",
+    "pages/admin-audit/admin-audit",
+    "pages/admin-reader/admin-reader",
+    "pages/admin-notice/admin-notice",
+    "pages/notice/notice"
+  ],
+  "window": {
+    "navigationBarTitleText": "大学图书馆",
+    "navigationBarBackgroundColor": "#0f5b8c",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f6f8fb",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#94a3b8",
+    "selectedColor": "#0f5b8c",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/search/search",
+        "text": "检索",
+        "iconPath": "assets/icons/search.png",
+        "selectedIconPath": "assets/icons/search-active.png"
+      },
+      {
+        "pagePath": "pages/seat/seat",
+        "text": "座位",
+        "iconPath": "assets/icons/seat.png",
+        "selectedIconPath": "assets/icons/seat-active.png"
+      },
+      {
+        "pagePath": "pages/borrows/borrows",
+        "text": "借阅",
+        "iconPath": "assets/icons/borrow.png",
+        "selectedIconPath": "assets/icons/borrow-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/icons/user.png",
+        "selectedIconPath": "assets/icons/user-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
