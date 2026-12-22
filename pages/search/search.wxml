@@ -1,0 +1,26 @@
+<view class="page tab-page">
+  <view class="search-box">
+    <text class="icon">⌕</text>
+    <input class="search-input" value="{{keyword}}" placeholder="题名 / 作者 / ISBN / 主题" bindinput="onKeywordInput" bindconfirm="onSearch" confirm-type="search" />
+  </view>
+
+  <view class="filter-row">
+    <view class="chip" bindtap="onLocationTap">{{locations[locationIndex]}} ▾</view>
+    <view class="chip {{statusIndex > 0 ? 'chip-active' : ''}}" bindtap="onStatusTap">{{statuses[statusIndex]}} ▾</view>
+    <view class="chip" bindtap="onSortTap">{{sorts[sortIndex]}} ▾</view>
+  </view>
+
+  <view class="result-count">共 {{results.length}} 条结果</view>
+
+  <view class="card result-card" wx:for="{{results}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+    <view class="result-title">{{item.title}}</view>
+    <view class="result-meta">{{item.author}} · {{item.publisher}}</view>
+    <view class="result-meta">{{item.copies[0].location}} · {{item.copies[0].callNo}}</view>
+    <view class="result-bottom">
+      <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+      <view class="btn {{item.available > 0 ? 'btn-ghost' : 'btn-primary'}}">{{item.actionText}}</view>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{results.length === 0}}">没有符合条件的馆藏记录，请调整筛选条件。</view>
+</view>

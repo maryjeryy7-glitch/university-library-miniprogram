@@ -1,0 +1,61 @@
+<view class="page tab-page">
+  <view class="card" wx:if="{{isStaff}}">
+    <view class="profile-head">
+      <view class="avatar">管</view>
+      <view>
+        <view class="profile-name">{{roleText}}工作台</view>
+        <view class="profile-meta">同一小程序按角色渲染，无需切换系统</view>
+      </view>
+    </view>
+    <view class="book-meta" style="margin-top:12rpx">{{roleDuty}}</view>
+    <view class="staff-grid">
+      <view class="quick-item" wx:for="{{staffEntries}}" wx:key="key" data-path="{{item.path}}" bindtap="goStaff">
+        <view class="qicon">{{item.icon}}</view>
+        <text>{{item.text}}</text>
+      </view>
+    </view>
+    <view class="btn btn-ghost btn-block" bindtap="goStaff" data-path="/pages/admin/admin">进入管理首页</view>
+  </view>
+
+  <view class="search-box" bindtap="onSearch">
+    <text class="icon">⌕</text>
+    <text>{{keyword ? keyword : '题名 / 作者 / ISBN / 主题'}}</text>
+  </view>
+
+  <view class="quick-grid" wx:if="{{!isStaff}}">
+    <view class="quick-item" wx:for="{{quickEntries}}" wx:key="key" data-key="{{item.key}}" bindtap="onQuickTap">
+      <view class="qicon">{{item.icon}}</view>
+      <text>{{item.text}}</text>
+    </view>
+  </view>
+
+  <view class="input-row">
+    <input class="search-input" placeholder="输入检索词后回车" value="{{keyword}}" bindinput="onKeywordInput" bindconfirm="onSearch" confirm-type="search" />
+  </view>
+
+  <view class="section-title">热门推荐</view>
+  <view class="card" wx:for="{{hotBooks}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+    <view class="book-row">
+      <view class="cover">{{item.title}}</view>
+      <view class="book-info">
+        <view class="book-title">{{item.title}}</view>
+        <view class="book-meta">作者：{{item.author}}</view>
+        <view class="book-meta">馆藏：{{item.copies[0].location}}</view>
+        <view class="book-meta">索书号：{{item.copies[0].callNo}}</view>
+        <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" bindtap="goSeat">
+    <view class="kv"><text>座位预约</text><text class="value">查空位 / 预约 / 签到 / 暂离 ›</text></view>
+    <view class="book-meta">预约区最长10小时，覆盖15:00—15:20须二次签到；自由座先到先得。</view>
+  </view>
+
+  <view class="card" bindtap="goNotice">
+    <view class="kv"><text>{{noticeText}}</text><text class="value">查看 ›</text></view>
+    <view class="book-meta">到期、到馆、逾期与座位状态变更统一通过消息通知推送。</view>
+  </view>
+
+  <view class="notice">借阅规则由校园统一身份认证下发的人员档案决定（可借上限、借阅期限、账户状态），到期前可通过小程序办理续借。</view>
+</view>

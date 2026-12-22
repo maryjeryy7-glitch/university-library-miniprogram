@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="login-logo">图</view>
+  <view class="login-title">大学图书馆</view>
+  <view class="login-sub">校园统一身份认证</view>
+
+  <view class="field">
+    <view class="field-label">校园账号</view>
+    <input placeholder="请输入学号或工号" value="{{account}}" bindinput="onAccountInput" />
+  </view>
+  <view class="field">
+    <view class="field-label">密码</view>
+    <input password placeholder="请输入校园密码" value="{{password}}" bindinput="onPasswordInput" />
+  </view>
+  <view class="field">
+    <view class="field-label">校园卡号</view>
+    <input placeholder="选填，用于绑定借阅权限" value="{{cardNo}}" bindinput="onCardInput" />
+  </view>
+
+  <picker mode="selector" range="{{roles}}" range-key="label" value="{{roleIndex}}" bindchange="onRoleChange">
+    <view class="field"><view class="field-label">演示身份（自动填账号）</view><view class="value">{{roles[roleIndex].label}}</view></view>
+  </picker>
+
+  <view class="card role-card">
+    <view class="role-card-title">{{roleShort}} · 职责与权限</view>
+    <view class="book-meta">{{roleDuty}}</view>
+    <view class="book-meta">{{roleScope}}</view>
+    <view class="book-meta" style="color:#0f5b8c">目录档案：{{readerHint}}</view>
+    <view class="role-perms">
+      <text class="perm-chip" wx:for="{{rolePerms}}" wx:key="key">{{item.text}}</text>
+      <text class="perm-chip empty" wx:if="{{rolePerms.length === 0}}">仅读者自助功能，无管理权限</text>
+    </view>
+  </view>
+
+  <view class="btn btn-primary btn-block" bindtap="onLogin">绑定并登录</view>
+  <view class="btn btn-ghost btn-block" style="margin-top:20rpx" bindtap="onQuickLogin">微信授权快捷登录</view>
+
+  <view class="tip">
+    <view>账号须在读者目录中且状态正常，角色与借阅规则由目录统一认证下发，</view>
+    <view>本系统不保存密码。</view>
+  </view>
+</view>

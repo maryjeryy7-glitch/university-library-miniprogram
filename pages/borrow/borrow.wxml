@@ -1,0 +1,27 @@
+<view class="page">
+  <view class="success-banner" wx:if="{{result}}">✓ {{result.title}}：{{result.detail}}</view>
+  <view class="success-banner" style="background:#fdeaea;color:#b42318" wx:if="{{error}}">! {{error}}</view>
+
+  <view class="card" wx:if="{{book}}">
+    <view class="section-title" style="margin-top:0">{{actionTitle}}</view>
+    <view class="kv"><text>图书</text><text class="value">{{book.title}}</text></view>
+    <view class="kv"><text>作者</text><text class="value">{{book.author}}</text></view>
+    <view class="kv"><text>馆藏点</text><text class="value">{{copy ? copy.location : '待分配'}}</text></view>
+    <view class="kv"><text>索书号</text><text class="value">{{copy ? copy.callNo : '—'}}</text></view>
+    <view class="kv" wx:if="{{user.loggedIn}}"><text>读者</text><text class="value">{{user.type}} · 当前借阅 {{user.borrowCount}}/10</text></view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">业务规则</view>
+    <view class="rule-box" wx:if="{{action === 'borrow'}}">借期 30 天，可续借 1 次；到期前可通过小程序续借。逾期将生成提醒，遗失按学校规定生成待缴赔偿记录。</view>
+    <view class="rule-box" wx:else>无可借副本时可提交预约，系统按预约顺序生成到馆提醒。同一图书不得重复预约，到馆后请在规定时间内到馆办理借出。</view>
+    <view class="agree-row" bindtap="onAgreeTap">
+      <view class="agree-box">{{agree ? '✓' : ''}}</view>
+      <text>我已阅读并同意上述业务规则</text>
+    </view>
+    <view class="btn-row">
+      <view class="btn btn-ghost" bindtap="goBack">取消</view>
+      <view class="btn btn-primary" bindtap="onConfirm">{{action === 'borrow' ? '确认借阅' : '确认预约'}}</view>
+    </view>
+  </view>
+</view>

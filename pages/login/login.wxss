@@ -1,0 +1,39 @@
+.value {
+  color: #0f5b8c;
+  font-size: 26rpx;
+}
+
+.role-card {
+  background: #eaf2f8;
+  border-left: 8rpx solid #0f5b8c;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.role-card-title {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #0f2f4a;
+  margin-bottom: 10rpx;
+}
+
+.role-perms {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 14rpx;
+}
+
+.perm-chip {
+  font-size: 20rpx;
+  color: #0f5b8c;
+  background: #fff;
+  border: 2rpx solid #d7dee8;
+  border-radius: 20rpx;
+  padding: 6rpx 14rpx;
+  margin: 0 10rpx 10rpx 0;
+}
+
+.perm-chip.empty {
+  color: #64748b;
+}

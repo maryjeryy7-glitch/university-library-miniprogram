@@ -1,0 +1,33 @@
+<view class="page detail-page" wx:if="{{book}}">
+  <view class="card detail-head">
+    <view class="cover large">{{book.title}}</view>
+    <view class="book-info">
+      <view class="book-title">{{book.title}}</view>
+      <view class="book-meta">作者：{{book.author}}</view>
+      <view class="book-meta">ISBN：{{book.isbn}}</view>
+      <view class="book-meta">出版社：{{book.publisher}}</view>
+      <view class="book-meta">出版年：{{book.year}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">内容简介</view>
+    <view class="summary">{{book.summary}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">馆藏副本</view>
+    <view class="copy-row" wx:for="{{book.copies}}" wx:key="id">
+      <view>
+        <view class="copy-loc">{{item.location}}</view>
+        <view class="copy-no">索书号 {{item.callNo}} · {{item.id}}</view>
+      </view>
+      <text class="tag {{item.statusClass}}">{{item.statusText}}</text>
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <view class="btn btn-ghost" data-action="reserve" bindtap="goAction">预约</view>
+    <view class="btn btn-primary" data-action="borrow" bindtap="goAction">立即借阅</view>
+  </view>
+</view>

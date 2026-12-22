@@ -1,0 +1,7 @@
+<view class="page">
+  <view class="card" wx:for="{{history}}" wx:key="id">
+    <view class="loan-title">{{item.title}}</view>
+    <view class="loan-meta">{{item.author}} · 归还日期 {{item.returnDate}}</view>
+  </view>
+  <view class="empty-tip" wx:if="{{history.length === 0}}">暂无历史记录</view>
+</view>

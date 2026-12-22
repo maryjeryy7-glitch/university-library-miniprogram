@@ -1,0 +1,26 @@
+.input-row {
+  margin-top: -8rpx;
+  margin-bottom: 8rpx;
+}
+
+.search-input {
+  height: 64rpx;
+  font-size: 24rpx;
+  color: #94a3b8;
+}
+
+.staff-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 24rpx 0 12rpx;
+}
+
+.staff-grid .quick-item {
+  width: 22%;
+  margin: 0 4% 12rpx 0;
+  box-sizing: border-box;
+}
+
+.staff-grid .quick-item:nth-child(4n) {
+  margin-right: 0;
+}
