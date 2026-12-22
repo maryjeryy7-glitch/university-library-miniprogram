@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="notice">审计日志 · 由{{roleText}}查看。记录操作人、角色、时间、动作、对象与结果，含被拒绝的越权访问。</view>
+
+  <view class="stat-row">
+    <view class="stat"><text class="stat-num">{{total}}</text><text class="stat-label">日志总数</text></view>
+    <view class="stat"><text class="stat-num">{{denied}}</text><text class="stat-label">越权拒绝</text></view>
+  </view>
+
+  <view class="filter-row">
+    <view class="chip {{filter === item ? 'chip-active' : ''}}" wx:for="{{filters}}" wx:key="*this" data-value="{{item}}" bindtap="onFilter">{{item}}</view>
+  </view>
+
+  <view class="card" wx:for="{{logs}}" wx:key="id">
+    <view class="kv"><text>{{item.action}}</text><text class="tag {{item.resultClass}}">{{item.result}}</text></view>
+    <view class="book-meta">{{item.time}} · {{item.actor}}（{{item.role}}）</view>
+    <view class="book-meta">对象：{{item.target}}</view>
+    <view class="book-meta" wx:if="{{item.note}}">备注：{{item.note}}</view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{logs.length === 0}}">当前筛选下暂无日志</view>
+</view>

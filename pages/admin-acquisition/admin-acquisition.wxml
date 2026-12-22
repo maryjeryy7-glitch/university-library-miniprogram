@@ -1,0 +1,35 @@
+<view class="page">
+  <view class="notice">采编视图 · 由{{roleText}}操作。登记采购批次（供应商、预算）→ 验收生成馆藏条码 → 上架转可借，全流程留痕。</view>
+
+  <view class="stat-row">
+    <view class="stat"><text class="stat-num">{{pending}}</text><text class="stat-label">待验收</text></view>
+    <view class="stat"><text class="stat-num">{{shelving}}</text><text class="stat-label">待上架</text></view>
+    <view class="stat"><text class="stat-num">{{bookCount}}</text><text class="stat-label">书目种类</text></view>
+  </view>
+
+  <view class="btn btn-primary btn-block" bindtap="toggleForm">{{showForm ? '收起登记表单' : '登记采购批次'}}</view>
+
+  <view class="card" wx:if="{{showForm}}" style="margin-top:20rpx">
+    <view class="section-title" style="margin-top:0">登记采购批次（F06）</view>
+    <view class="field"><view class="field-label">书名</view><input value="{{pTitle}}" bindinput="onPTitle" placeholder="请输入书名" /></view>
+    <view class="field"><view class="field-label">作者</view><input value="{{pAuthor}}" bindinput="onPAuthor" /></view>
+    <view class="field"><view class="field-label">出版社</view><input value="{{pPublisher}}" bindinput="onPPublisher" /></view>
+    <view class="field"><view class="field-label">供应商</view><input value="{{pSupplier}}" bindinput="onPSupplier" placeholder="如 高校图书发行公司" /></view>
+    <view class="field"><view class="field-label">数量</view><input type="number" value="{{pQty}}" bindinput="onPQty" /><text class="unit">册</text></view>
+    <view class="field"><view class="field-label">预算</view><input type="digit" value="{{pBudget}}" bindinput="onPBudget" /><text class="unit">¥</text></view>
+    <view class="btn btn-primary btn-block" bindtap="onAdd">登记批次</view>
+  </view>
+
+  <view class="section-title">采购批次</view>
+  <view class="card" wx:for="{{purchases}}" wx:key="id">
+    <view class="kv"><text>{{item.id}}</text><text class="tag {{item.status === '已上架' ? 'tag-ok' : 'tag-reserve'}}">{{item.status}}</text></view>
+    <view class="book-title">{{item.title}}</view>
+    <view class="book-meta">{{item.author}} · {{item.publisher}} · {{item.qty}} 册</view>
+    <view class="book-meta">供应商 {{item.supplier || '未填'}} · 预算 ¥{{item.budget}} · 登记 {{item.createdAt}}</view>
+    <view class="btn btn-primary btn-block" wx:if="{{item.status === '待验收'}}" data-id="{{item.id}}" bindtap="onAccept" style="margin-top:16rpx">验收并生成条码</view>
+    <view class="btn btn-ghost btn-block" wx:if="{{item.status === '待上架'}}" data-id="{{item.id}}" bindtap="onShelve" style="margin-top:16rpx">上架（副本转可借）</view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{purchases.length === 0}}">暂无采购批次</view>
+  <view class="notice" style="margin-top:24rpx">赔偿费用仅生成待缴记录并跳转学校现有缴费渠道，系统不直接处理资金结算。</view>
+</view>

@@ -1,0 +1,4 @@
+.value {
+  color: #0f5b8c;
+  font-size: 24rpx;
+}

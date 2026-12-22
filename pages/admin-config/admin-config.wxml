@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="notice">系统管理员专属 · 由{{roleText}}操作。规则参数与账号角色均需独立权限，修改写入审计日志。</view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">座位规则参数（seat.config）</view>
+    <view class="kv"><text>预约区比例</text><text class="value">{{ratio}}%（自由座 {{100 - ratio}}%）</text></view>
+    <slider min="30" max="70" value="{{ratio}}" show-value bindchange="onRatioChange" />
+    <picker mode="selector" range="{{maxOptions}}" value="{{maxIndex}}" bindchange="onMaxChange">
+      <view class="field"><view class="field-label">单次最长</view><view class="value">{{maxOptions[maxIndex]}} 小时</view></view>
+    </picker>
+    <view class="field"><view class="field-label">首次签到</view><input type="number" value="{{firstWindow}}" bindinput="onFirstInput" /><text class="unit">分钟</text></view>
+    <view class="field"><view class="field-label">二次签到</view><input value="{{secondWindow}}" bindinput="onSecondInput" /></view>
+    <view class="field"><view class="field-label">暂离时长</view><input type="number" value="{{leaveMinutes}}" bindinput="onLeaveInput" /><text class="unit">分钟</text></view>
+    <view class="field"><view class="field-label">违约阈值</view><input type="number" value="{{violationLimit}}" bindinput="onLimitInput" /><text class="unit">次/30天</text></view>
+    <view class="field"><view class="field-label">封禁天数</view><input type="number" value="{{banDays}}" bindinput="onBanInput" /><text class="unit">天</text></view>
+    <view class="field"><view class="field-label">开馆时间</view><input value="{{openTime}}" bindinput="onOpenInput" /></view>
+    <view class="field"><view class="field-label">闭馆时间</view><input value="{{closeTime}}" bindinput="onCloseInput" /></view>
+    <view class="field"><view class="field-label">暂存清理周期</view><input type="number" value="{{lockerCleanHours}}" bindinput="onCleanInput" /><text class="unit">小时</text></view>
+    <view class="field"><view class="field-label">续约提前量</view><input type="number" value="{{renewAheadMinutes}}" bindinput="onRenewAheadInput" /><text class="unit">分钟</text></view>
+    <view class="field"><view class="field-label">违约清零周期</view><input type="number" value="{{violationClearDays}}" bindinput="onClearDaysInput" /><text class="unit">天</text></view>
+    <view class="btn btn-primary btn-block" bindtap="onSaveConfig">保存规则参数</view>
+  </view>
+
+  <view class="card" wx:if="{{canAccount}}">
+    <view class="section-title" style="margin-top:0">账号与角色权限（account.manage）</view>
+    <view class="loan-row" wx:for="{{accounts}}" wx:key="account">
+      <view>
+        <view class="loan-title">{{item.name}} · {{item.account}}</view>
+        <view class="loan-meta">{{item.dept}} · 当前 {{item.roleText}}</view>
+      </view>
+      <picker mode="selector" range="{{roleOptions}}" value="{{item.roleIndex}}" data-account="{{item.account}}" bindchange="onRoleChange">
+        <view class="mini-btn">调整角色</view>
+      </picker>
+    </view>
+    <view class="book-meta" style="margin-top:12rpx">角色变更仅影响演示账号目录；真实环境由校园统一身份认证下发，不能修改当前登录账号自身。</view>
+  </view>
+
+  <view class="card" bindtap="goAudit">
+    <view class="kv"><text>查看审计日志</text><text class="value">操作留痕 ›</text></view>
+  </view>
+</view>

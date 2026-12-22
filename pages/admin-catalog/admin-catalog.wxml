@@ -1,0 +1,64 @@
+<view class="page">
+  <view class="notice">采编视图 · 由{{roleText}}操作。书目新增/修订、馆藏条码、馆藏点、索书号与馆藏状态维护均写入审计日志。</view>
+
+  <view class="btn-row">
+    <view class="btn btn-primary" bindtap="toggleAddBook">{{showAddBook ? '收起新增书目' : '新增书目'}}</view>
+    <view class="btn btn-ghost" bindtap="openCopyForm">新增馆藏副本</view>
+  </view>
+
+  <view class="card" wx:if="{{showAddBook}}" style="margin-top:20rpx">
+    <view class="section-title" style="margin-top:0">新增书目（F05）</view>
+    <view class="field"><view class="field-label">题名</view><input value="{{newTitle}}" bindinput="onNewTitle" placeholder="请输入题名" /></view>
+    <view class="field"><view class="field-label">作者</view><input value="{{newAuthor}}" bindinput="onNewAuthor" /></view>
+    <view class="field"><view class="field-label">ISBN</view><input value="{{newIsbn}}" bindinput="onNewIsbn" /></view>
+    <view class="field"><view class="field-label">出版社</view><input value="{{newPublisher}}" bindinput="onNewPublisher" /></view>
+    <view class="field"><view class="field-label">主题</view><input value="{{newSubject}}" bindinput="onNewSubject" /></view>
+    <view class="btn btn-primary btn-block" bindtap="onAddBook">保存书目</view>
+  </view>
+
+  <view class="card" wx:if="{{showCopyForm}}" style="margin-top:20rpx">
+    <view class="section-title" style="margin-top:0">{{editCopyId ? '维护馆藏副本' : '新增馆藏副本'}}</view>
+    <view class="book-meta">所属书目：{{copyBookId || '请先在下方选择书目'}}</view>
+    <view class="field"><view class="field-label">条码号</view><input value="{{copyBarcode}}" disabled="{{editCopyId !== ''}}" bindinput="onCopyBarcode" placeholder="留空自动生成" /></view>
+    <view class="field"><view class="field-label">馆藏点</view><input value="{{copyLocation}}" bindinput="onCopyLocation" /></view>
+    <view class="field"><view class="field-label">索书号</view><input value="{{copyCallNo}}" bindinput="onCopyCallNo" /></view>
+    <picker mode="selector" range="{{statusOptions}}" value="{{statusIndex}}" bindchange="onCopyStatus">
+      <view class="field"><view class="field-label">馆藏状态</view><view class="value">{{statusOptions[statusIndex]}}</view></view>
+    </picker>
+    <view class="btn-row">
+      <view class="btn btn-ghost" bindtap="closeCopyForm">取消</view>
+      <view class="btn btn-primary" bindtap="onSaveCopy">保存</view>
+    </view>
+  </view>
+
+  <view class="card" style="margin-top:20rpx">
+    <view class="section-title" style="margin-top:0">选择书目</view>
+    <view class="loan-row" wx:for="{{books}}" wx:key="id" data-id="{{item.id}}" bindtap="onSelect">
+      <view>
+        <view class="loan-title">{{item.title}}</view>
+        <view class="loan-meta">{{item.author}} · {{item.publisher}}</view>
+      </view>
+      <text class="tag tag-ok">{{item.copies.length}} 副本</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{current}}">
+    <view class="section-title" style="margin-top:0">编辑《{{current.title}}》</view>
+    <view class="field"><view class="field-label">题名</view><input value="{{title}}" bindinput="onTitleInput" /></view>
+    <view class="field"><view class="field-label">作者</view><input value="{{author}}" bindinput="onAuthorInput" /></view>
+    <view class="field"><view class="field-label">出版社</view><input value="{{publisher}}" bindinput="onPublisherInput" /></view>
+    <view class="btn btn-primary btn-block" bindtap="onSave">保存修订</view>
+  </view>
+
+  <view class="card" wx:for="{{books}}" wx:for-item="book" wx:key="id">
+    <view class="section-title" style="margin-top:0">{{book.title}} · 馆藏副本</view>
+    <view class="loan-row" wx:for="{{book.copies}}" wx:for-item="cp" wx:key="id"
+      data-bookid="{{book.id}}" data-copyid="{{cp.id}}" bindtap="openCopyForm">
+      <view>
+        <view class="loan-title">{{cp.id}}</view>
+        <view class="loan-meta">{{cp.location}} · {{cp.callNo}} · {{cp.statusText}}</view>
+      </view>
+      <text class="tag {{cp.status === 'available' ? 'tag-ok' : 'tag-busy'}}">{{cp.statusText}}</text>
+    </view>
+  </view>
+</view>

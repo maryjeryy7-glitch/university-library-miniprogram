@@ -1,0 +1,2 @@
+/* 复用全局样式 */
+.unit { color: #64748b; font-size: 26rpx; margin-left: 12rpx; }

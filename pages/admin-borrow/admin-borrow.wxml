@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="notice">柜台模式 · 由{{roleText}}办理。借还均需 borrow.manage 权限，操作写入审计日志；读者自助借书走读者端，不受此权限限制。</view>
+
+  <view class="card">
+    <view class="kv"><text>当前借阅</text><text class="value">{{stats.loans}} 册</text></view>
+    <view class="kv"><text>逾期记录</text><text class="value">{{stats.overdue}} 条</text></view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">待办理图书</view>
+    <view class="loan-row" wx:for="{{books}}" wx:key="id">
+      <view>
+        <view class="loan-title">{{item.title}}</view>
+        <view class="loan-meta">{{item.author}} · {{item.statusText}}</view>
+      </view>
+      <view class="mini-btn" data-id="{{item.id}}" bindtap="onBorrow">借出</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">在借记录 · 归还</view>
+    <view class="loan-row" wx:for="{{loans}}" wx:key="id">
+      <view>
+        <view class="loan-title">{{item.title}}</view>
+        <view class="loan-meta">到期 {{item.due}} · {{item.copyId}}</view>
+      </view>
+      <view class="mini-btn" data-id="{{item.id}}" bindtap="onReturn">归还</view>
+    </view>
+    <view class="empty-tip" wx:if="{{loans.length === 0}}">暂无在借记录</view>
+  </view>
+</view>

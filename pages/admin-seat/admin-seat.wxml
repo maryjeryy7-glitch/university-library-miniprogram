@@ -1,0 +1,54 @@
+<view class="page">
+  <view class="notice">座位巡检 · 由{{roleText}}操作。实时状态、申诉审核与暂存清理按岗位授权；规则参数配置仅系统管理员可用。</view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">当前规则（只读）</view>
+    <view class="kv"><text>预约区比例</text><text class="value">{{config.zoneRatio}}%</text></view>
+    <view class="kv"><text>单次最长</text><text class="value">{{config.maxHours}} 小时</text></view>
+    <view class="kv"><text>首次签到窗口</text><text class="value">开始后 {{config.firstWindow}} 分钟</text></view>
+    <view class="kv"><text>二次签到窗口</text><text class="value">{{config.secondWindow}}</text></view>
+    <view class="kv"><text>违约阈值</text><text class="value">30天 {{config.violationLimit}} 次</text></view>
+    <view class="kv"><text>封禁天数</text><text class="value">{{config.banDays}} 天（仍可用自由座）</text></view>
+    <view class="btn btn-ghost btn-block" wx:if="{{perm.seat_config}}" bindtap="goConfig">前往规则参数配置 ›</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">3F 分区空位</view>
+    <view class="kv" wx:for="{{zones}}" wx:key="area"><text>{{item.area}}</text><text class="value">{{item.free}} / {{item.total}}</text></view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">座位实时状态 · 巡检释放（非空闲 {{busyCount}} 个）</view>
+    <view class="loan-row" wx:for="{{seats}}" wx:key="id">
+      <view>
+        <view class="loan-title">{{item.id}} · {{item.area}}</view>
+        <view class="loan-meta">{{item.typeText}} · {{item.statusText}}</view>
+      </view>
+      <view class="mini-btn" wx:if="{{item.status !== 'available' && perm.seat_patrol}}" data-id="{{item.id}}" bindtap="onPatrolRelease">核实释放</view>
+      <text class="tag tag-ok" wx:else>空闲</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">违约申诉处理</view>
+    <view class="loan-row" wx:for="{{violations}}" wx:key="id">
+      <view>
+        <view class="loan-title">{{item.reason}}</view>
+        <view class="loan-meta">{{item.date}} · {{item.status}}</view>
+      </view>
+      <view wx:if="{{item.status === '有效' && perm.seat_appeal}}">
+        <view class="mini-btn" data-id="{{item.id}}" bindtap="onApprove">通过</view>
+        <view class="mini-btn" data-id="{{item.id}}" bindtap="onReject">驳回</view>
+      </view>
+      <text class="tag tag-reserve" wx:elif="{{item.status === '有效'}}">无权限</text>
+    </view>
+    <view class="empty-tip" wx:if="{{violations.length === 0}}">暂无违约记录</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">暂存物品清理</view>
+    <view class="kv" wx:if="{{locker}}"><text>暂存格 {{locker.code}}</text><text class="value">{{locker.books}} 本 · 次日到期</text></view>
+    <view class="kv" wx:else><text>暂存格</text><text class="value">空闲</text></view>
+    <view class="btn btn-danger btn-block" wx:if="{{locker && perm.seat_locker}}" bindtap="onClearLocker">通知清理并释放</view>
+  </view>
+</view>

@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="card">
+    <view class="section-title" style="margin-top:0">借阅运行（F08）</view>
+    <view class="stat-row">
+      <view class="stat"><text class="stat-num">{{borrowStats.loans}}</text><text class="stat-label">当前借阅</text></view>
+      <view class="stat"><text class="stat-num">{{borrowStats.overdue}}</text><text class="stat-label">逾期</text></view>
+      <view class="stat"><text class="stat-num">{{report.totalCopies}}</text><text class="stat-label">馆藏副本</text></view>
+    </view>
+    <view class="kv"><text>馆藏周转率</text><text class="value">{{report.turnover}}%（在借/总副本）</text></view>
+    <view class="kv"><text>在册读者</text><text class="value">{{report.readers}} 人</text></view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">座位运行（F14）</view>
+    <view class="stat-row">
+      <view class="stat"><text class="stat-num">{{seatStats.utilization}}%</text><text class="stat-label">利用率</text></view>
+      <view class="stat"><text class="stat-num">{{seatStats.fulfillment}}%</text><text class="stat-label">兑现率</text></view>
+      <view class="stat"><text class="stat-num">{{seatStats.noShowRate}}%</text><text class="stat-label">爽约率</text></view>
+    </view>
+    <view class="kv"><text>投诉/申诉待处理</text><text class="value">{{seatStats.appeals}} 件</text></view>
+    <view class="kv"><text>近30天违约</text><text class="value">{{seatStats.violations}} 次</text></view>
+    <view class="kv"><text>暂存占用</text><text class="value">{{seatStats.locker ? '是' : '否'}}</text></view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">热门图书（按借阅+归还次数）</view>
+    <view class="kv" wx:for="{{report.hot}}" wx:key="title"><text>{{item.title}}</text><text class="value">{{item.times}} 次 / {{item.copies}} 副本</text></view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">馆藏分布</view>
+    <view class="kv" wx:for="{{report.distribution}}" wx:key="location"><text>{{item.location}}</text><text class="value">{{item.count}} 册</text></view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">逾期明细</view>
+    <view class="loan-row" wx:for="{{report.overdueList}}" wx:key="id">
+      <view>
+        <view class="loan-title">{{item.title}}</view>
+        <view class="loan-meta">{{item.reader}} · 逾期 {{item.days}} 天 · ¥{{item.amount}}</view>
+      </view>
+    </view>
+    <view class="empty-tip" wx:if="{{report.overdueList.length === 0}}">暂无逾期记录</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">审计与权限</view>
+    <view class="kv"><text>审计日志条数</text><text class="value">{{auditCount}} 条</text></view>
+    <view class="kv"><text>消息通知</text><text class="value">{{report.messages}} 条</text></view>
+    <view class="kv"><text>采购批次</text><text class="value">{{report.purchases}} 批</text></view>
+    <view class="kv"><text>赔偿记录</text><text class="value">{{report.fines}} 条</text></view>
+    <view class="kv"><text>当前查看身份</text><text class="value">{{roleText}}</text></view>
+  </view>
+
+  <view class="notice">统计报表仅系统管理员可查看（stats.view）。看板与读者端共用同一套业务数据，所有管理侧写操作与越权拦截均写入审计日志。</view>
+</view>

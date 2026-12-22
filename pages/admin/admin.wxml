@@ -1,0 +1,32 @@
+<view class="page">
+  <view class="card">
+    <view class="profile-head">
+      <view class="avatar">管</view>
+      <view>
+        <view class="profile-name">{{roleText}} · {{user.name}}</view>
+        <view class="profile-meta">角色由校园统一身份认证下发 · 同一小程序集成视图</view>
+      </view>
+    </view>
+    <view class="notice" style="margin-top:20rpx">{{roleDuty}}</view>
+    <view class="book-meta" style="margin-top:12rpx">权限边界：{{roleScope}}</view>
+  </view>
+
+  <view class="section-title">本岗位功能 · 共 {{entryCount}} 项</view>
+  <view class="card entry-card" wx:for="{{entries}}" wx:key="key" data-path="{{item.path}}" bindtap="go">
+    <view class="entry-row">
+      <view class="qicon">{{item.icon}}</view>
+      <view class="entry-body">
+        <view class="entry-title">{{item.text}}</view>
+        <view class="entry-desc">{{item.desc}}</view>
+      </view>
+      <text class="entry-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title" style="margin-top:0">本岗位权限清单</view>
+    <view class="kv" wx:for="{{perms}}" wx:key="key"><text>{{item.text}}</text><text class="perm-badge">已授权</text></view>
+  </view>
+
+  <view class="notice">入口按角色裁剪，页面设有守卫，写操作再次校验权限；越权访问会被拒绝并记入审计日志。</view>
+</view>
