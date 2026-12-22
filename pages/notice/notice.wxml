@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="card" wx:if="{{!loggedIn}}" bindtap="goLogin">
+    <view class="profile-head">
+      <view class="avatar">?</view>
+      <view>
+        <view class="profile-name">未登录</view>
+        <view class="profile-meta">点击绑定校园统一身份认证后查看消息</view>
+      </view>
+    </view>
+  </view>
+
+  <block wx:if="{{loggedIn}}">
+    <view class="notice">到期、到馆、逾期与座位提醒统一由此接收；消息由业务事件与定时任务自动生成。</view>
+
+    <view class="stat-row">
+      <view class="stat"><text class="stat-num">{{messages.length}}</text><text class="stat-label">当前筛选</text></view>
+      <view class="stat"><text class="stat-num">{{unread}}</text><text class="stat-label">未读消息</text></view>
+    </view>
+
+    <picker mode="selector" range="{{filters}}" value="{{filterIndex}}" bindchange="onFilter">
+      <view class="field"><view class="field-label">消息类型</view><view class="value">{{filters[filterIndex]}} ›</view></view>
+    </picker>
+
+    <view class="btn btn-ghost btn-block" bindtap="onReadAll" style="margin:20rpx 0">全部标记已读</view>
+
+    <view class="card" wx:for="{{messages}}" wx:key="id">
+      <view class="kv"><text>{{item.title}}</text><text class="tag {{item.read ? 'tag-ok' : 'tag-reserve'}}">{{item.read ? '已读' : '未读'}}</text></view>
+      <view class="book-meta">{{item.content}}</view>
+      <view class="book-meta">{{item.type}} · {{item.time}}</view>
+      <view class="mini-btn" wx:if="{{!item.read}}" data-id="{{item.id}}" bindtap="onRead">标记已读</view>
+    </view>
+    <view class="empty-tip" wx:if="{{messages.length === 0}}">该类型下暂无消息</view>
+  </block>
+</view>
