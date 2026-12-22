@@ -1,0 +1,41 @@
+<view class="page tab-page">
+  <view class="card">
+    <view class="profile-head">
+      <view class="avatar">座</view>
+      <view>
+        <view class="profile-name">座位预约</view>
+        <view class="profile-meta">预约区按时段管理 · 自由座先到先得</view>
+      </view>
+    </view>
+    <view class="mini-stats">
+      <view class="mini-stat"><text class="stat-num">{{stats.active ? 1 : 0}}</text><text class="stat-label">当前座位</text></view>
+      <view class="mini-stat"><text class="stat-num">{{stats.violations}}</text><text class="stat-label">近30天违约</text></view>
+      <view class="mini-stat"><text class="stat-num">{{stats.locker ? 1 : 0}}</text><text class="stat-label">暂存物品</text></view>
+    </view>
+    <view class="notice" wx:if="{{bannedText}}">{{bannedText}}，期间仍可使用自由座。</view>
+  </view>
+
+  <view class="filter-row">
+    <view class="chip chip-active" bindtap="onFloorTap">{{floors[floorIndex]}} 切换楼层 ▾</view>
+    <view class="chip" bindtap="goMine">我的座位</view>
+    <view class="chip" bindtap="goRecord">预约与违约记录</view>
+  </view>
+
+  <view class="card" wx:for="{{zones}}" wx:for-item="zone" wx:key="area">
+    <view class="zone-head">
+      <view>
+        <view class="zone-name">{{zone.area}}</view>
+        <view class="loan-meta">{{zone.kind === 'reservation' ? '需预约 · 单次最长10小时' : '无需预约 · 先到先得'}}</view>
+      </view>
+      <text class="tag {{zone.statusClass}}">{{zone.statusText}} / {{zone.total}}</text>
+    </view>
+    <view class="seat-grid">
+      <view class="seat-item {{item.status === 'available' ? '' : 'seat-disabled'}}" wx:for="{{zone.seats}}" wx:for-item="seat" wx:key="id" data-id="{{seat.id}}" data-kind="{{seat.kind}}" bindtap="goSeat">
+        <view class="seat-no">{{seat.no}}</view>
+        <view class="seat-status">{{seat.statusText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="notice">预约覆盖 15:00—15:20 时须在该窗口再次扫码签到；书籍请放入指定暂存架，勿置于座位占座。</view>
+</view>

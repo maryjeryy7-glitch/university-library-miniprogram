@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="card" wx:if="{{res}}">
+    <view class="seat-head">
+      <view class="seat-big">{{res.seatNo}}</view>
+      <view>
+        <view class="book-title">{{res.area}} · {{res.floor}}</view>
+        <view class="book-meta">{{statusText}}</view>
+        <view class="book-meta">{{res.start}} — {{res.end}} · {{res.kind === 'free' ? '先到先得' : '需预约'}}</view>
+      </view>
+    </view>
+    <view class="success-banner" style="margin-top:16rpx">{{secondText}}</view>
+  </view>
+
+  <view class="card" wx:else>
+    <view class="empty-tip">当前没有使用中的座位</view>
+    <view class="btn btn-primary btn-block" bindtap="goSeat">去选择座位</view>
+  </view>
+
+  <view class="card" wx:if="{{res}}">
+    <view class="section-title" style="margin-top:0">座位操作</view>
+    <view class="btn-row">
+      <view class="btn btn-primary" wx:if="{{canFirst}}" bindtap="onFirst">首次签到</view>
+      <view class="btn btn-ghost" wx:if="{{canSecond}}" bindtap="onSecond">二次签到</view>
+      <view class="btn btn-ghost" wx:if="{{canLeave}}" bindtap="onLeave">暂离30分钟</view>
+      <view class="btn btn-ghost" wx:if="{{canReturn}}" bindtap="onReturn">返回座位</view>
+    </view>
+    <view class="btn-row">
+      <view class="btn btn-ghost" wx:if="{{canRenew}}" bindtap="onRenew">续约2小时</view>
+      <view class="btn btn-danger" wx:if="{{canRelease}}" bindtap="onRelease">结束使用</view>
+    </view>
+    <view class="book-meta" style="margin-top:14rpx">预约结束前15分钟可优先预约后续时段，不保证原座位。</view>
+  </view>
+
+  <view class="card" wx:if="{{res}}">
+    <view class="section-title" style="margin-top:0">图书暂存</view>
+    <view class="kv" wx:if="{{locker}}"><text>暂存格 {{locker.code}}</text><text class="value">{{locker.books}} 本 · 次日到期</text></view>
+    <view class="kv" wx:else><text>暂存格</text><text class="value">未使用</text></view>
+    <view class="btn btn-ghost btn-block" style="margin-top:12rpx" wx:if="{{!locker}}" bindtap="onLocker">开启暂存格</view>
+    <view class="book-meta" style="margin-top:10rpx">书籍请放指定书架，勿置于座位占座；超过24小时将由馆员清理。</view>
+  </view>
+
+  <view class="card" bindtap="goRecord">
+    <view class="kv"><text>近30天违约记录</text><text class="value">{{violations}} 次 · 查看与申诉 ›</text></view>
+  </view>
+</view>

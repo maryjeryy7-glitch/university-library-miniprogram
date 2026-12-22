@@ -1,0 +1,23 @@
+.seat-head {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.seat-big {
+  width: 110rpx;
+  height: 110rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #0f5b8c, #2e9e8f);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.value {
+  color: #0f5b8c;
+  font-size: 26rpx;
+}
